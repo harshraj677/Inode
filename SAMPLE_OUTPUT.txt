@@ -1,0 +1,238 @@
+╔═══════════════════════════════════════════════════════╗
+║                                                       ║
+║      INODE-BASED FILE SYSTEM SIMULATION              ║
+║      Operating System Course Project                 ║
+║                                                       ║
+╚═══════════════════════════════════════════════════════╝
+
+[SUCCESS] File system initialized successfully!
+- Total Inodes: 10
+- Total Blocks: 100
+- Block Size: 64 bytes
+- Direct Pointers: 4
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 1
+
+========== CREATE FILE ==========
+Enter filename: test.txt
+[SUCCESS] File 'test.txt' created with inode number 0
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 2
+
+========== WRITE FILE ==========
+Enter filename: test.txt
+Enter data to write: Hello World! This is a test file.
+
+Data length: 35 bytes
+Blocks needed: 1
+Written to direct block 0 (Block #0)
+
+[SUCCESS] Written 35 bytes to file 'test.txt'
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 3
+
+========== READ FILE ==========
+Enter filename: test.txt
+
+--- File Contents ---
+Filename: test.txt
+Size: 35 bytes
+Content:
+Hello World! This is a test file.
+--- End of File ---
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 4
+
+========== DISPLAY INODE STRUCTURE ==========
+Enter filename: test.txt
+
++------------------------------------------+
+|           INODE INFORMATION              |
++------------------------------------------+
+| Inode Number    : 0                      |
+| File Name       : test.txt               |
+| File Size       : 35                     |
+| File Type       : f                      |
++------------------------------------------+
+| Direct Block Pointers:                   |
+|   Direct[0]     : Block 0                |
+|   Direct[1]     : Not Allocated          |
+|   Direct[2]     : Not Allocated          |
+|   Direct[3]     : Not Allocated          |
++------------------------------------------+
+| Indirect Block  : Not Used               |
++------------------------------------------+
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 1
+
+========== CREATE FILE ==========
+Enter filename: large.txt
+[SUCCESS] File 'large.txt' created with inode number 1
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 2
+
+========== WRITE FILE ==========
+Enter filename: large.txt
+Enter data to write: This is a large file that will use multiple blocks. Block 1 data. Block 2 data here. Block 3 contains more content. Block 4 final direct. Now using indirect block 5. Indirect block 6 data. Block 7 continues. Block 8 here. Block 9 content. Block 10 last one. More text to fill up the blocks completely.
+
+Data length: 295 bytes
+Blocks needed: 5
+Written to direct block 0 (Block #1)
+Written to direct block 1 (Block #2)
+Written to direct block 2 (Block #3)
+Written to direct block 3 (Block #4)
+Allocated indirect block: 5
+Written to indirect block 0 (Block #6)
+
+[SUCCESS] Written 295 bytes to file 'large.txt'
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 4
+
+========== DISPLAY INODE STRUCTURE ==========
+Enter filename: large.txt
+
++------------------------------------------+
+|           INODE INFORMATION              |
++------------------------------------------+
+| Inode Number    : 1                      |
+| File Name       : large.txt              |
+| File Size       : 295                    |
+| File Type       : f                      |
++------------------------------------------+
+| Direct Block Pointers:                   |
+|   Direct[0]     : Block 1                |
+|   Direct[1]     : Block 2                |
+|   Direct[2]     : Block 3                |
+|   Direct[3]     : Block 4                |
++------------------------------------------+
+| Indirect Block  : Block 5                |
+| Indirect Pointers:                       |
+|   Indirect[0]   : Block 6                |
++------------------------------------------+
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 5
+
+========== FILE SYSTEM STATUS ==========
+Inodes: 2/10 used (20.0% full)
+Blocks: 7/100 used (7.0% full)
+
+Existing Files:
+  - test.txt (inode: 0, size: 35 bytes)
+  - large.txt (inode: 1, size: 295 bytes)
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 3
+
+========== READ FILE ==========
+Enter filename: large.txt
+
+--- File Contents ---
+Filename: large.txt
+Size: 295 bytes
+Content:
+This is a large file that will use multiple blocks. Block 1 data. Block 2 data here. Block 3 contains more content. Block 4 final direct. Now using indirect block 5. Indirect block 6 data. Block 7 continues. Block 8 here. Block 9 content. Block 10 last one. More text to fill up the blocks completely.
+--- End of File ---
+
+╔══════════════════════════════════════════════════╗
+║     INODE-BASED FILE SYSTEM SIMULATOR           ║
+╠══════════════════════════════════════════════════╣
+║  1. Create File                                  ║
+║  2. Write File                                   ║
+║  3. Read File                                    ║
+║  4. Display Inode Structure                      ║
+║  5. Display File System Status                   ║
+║  6. Exit                                         ║
+╚══════════════════════════════════════════════════╝
+Enter your choice: 6
+
+[INFO] Exiting File System Simulator...
+Thank you for using the program!
